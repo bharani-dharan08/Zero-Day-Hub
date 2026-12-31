@@ -1,0 +1,6 @@
+{
+  "name": "Zero Day Hub",
+  "description": "Practical technology education platform for hands-on courses, hardware project kits, engineering guides, workshops, and hackathons.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

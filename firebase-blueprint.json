@@ -1,0 +1,645 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and role record stored under /users/{userId}. Contains PII restricted to owner and admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public display name for the user."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Primary email address if provided."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Verified E.164 phone number if linked."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "instructor", "staff", "founder", "admin"],
+          "description": "Authoritative RBAC role controlled by backend security rules."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "HTTPS URL for profile avatar."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Short learner or mentor biography."
+        },
+        "skills": {
+          "type": "array",
+          "description": "Bounded list of up to 10 technical skill tags."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account record was initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Structured hands-on course published on Zero Day Hub.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Cybersecurity", "Embedded & IoT", "Robotics", "Cloud & DevOps", "Software Engineering", "Applied AI"]
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"]
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "prerequisites": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "outcomes": {
+          "type": "array",
+          "description": "Up to 8 concise learning outcome strings."
+        },
+        "lessons": {
+          "type": "array",
+          "description": "Up to 24 ordered lesson titles for syllabus progress tracking."
+        },
+        "instructorName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Public display name of the lead instructor or mentor."
+        },
+        "instructorIds": {
+          "type": "array",
+          "description": "Up to 10 assigned instructor UIDs."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published", "archived"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "slug", "description", "category", "level", "duration", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ProjectGuide": {
+      "title": "ProjectGuide",
+      "description": "Step-by-step practical engineering project tutorial and resource listing.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Cybersecurity", "Embedded & IoT", "Robotics", "Cloud & DevOps", "Software Engineering", "Applied AI"]
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"]
+        },
+        "estimatedHours": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "toolsRequired": {
+          "type": "array",
+          "description": "Up to 10 required hardware or software tools."
+        },
+        "repoUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published", "archived"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "slug", "description", "category", "difficulty", "estimatedHours", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ProductKit": {
+      "title": "ProductKit",
+      "description": "Physical hardware kit or developer toolkit catalog entry (no live payment processing in Phase 1).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Electronics & IoT", "Robotics", "Cybersecurity Hardware", "Developer Toolkits"]
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"]
+        },
+        "components": {
+          "type": "array",
+          "description": "Up to 12 hardware components included in the kit."
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["in_stock", "preorder_interest", "out_of_stock"]
+        },
+        "indicativePriceInr": {
+          "type": "number",
+          "description": "Display-only indicative price in INR; checkout disabled in Phase 1."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published", "archived"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "slug", "description", "category", "difficulty", "availability", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "EventListing": {
+      "title": "EventListing",
+      "description": "Webinar, workshop, bootcamp, masterclass, or hackathon listing.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["Webinar", "Workshop", "Bootcamp", "Masterclass", "Hackathon"]
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "timeZone": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "registrationStatus": {
+          "type": "string",
+          "enum": ["open", "coming_soon", "closed"]
+        },
+        "capacity": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published", "archived"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "slug", "description", "eventType", "startTime", "endTime", "timeZone", "registrationStatus", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform-wide release notes, cohort updates, or operational notices.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Platform", "Courses", "Kits", "Events"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published", "archived"]
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "slug", "description", "category", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "StaffTask": {
+      "title": "StaffTask",
+      "description": "Operational task assigned to a staff member by founder or admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "assigneeUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "in_progress", "completed"]
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "description", "assigneeUid", "priority", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Support or partnership inquiry submitted via /contact. Strictly readable only by privileged roles.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "topic": {
+          "type": "string",
+          "enum": ["General Support", "Courses & Curriculum", "Hardware Kits", "Workshops & Hackathons", "Institution / Mentorship"]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "email", "topic", "message", "status", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only audit trail for privileged role changes and content publications.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "action": {
+          "type": "string",
+          "enum": ["role_updated", "content_created", "content_updated", "content_published", "content_unpublished", "content_deleted", "task_created", "starter_catalog_seeded"]
+        },
+        "targetCollection": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "actorUid", "action", "targetCollection", "targetId", "summary", "createdAt"]
+    },
+    "CourseProgress": {
+      "title": "CourseProgress",
+      "description": "Per-learner lesson completion record stored under /users/{userId}/course_progress/{courseId}. Strictly readable and writable only by the owning user (and readable by admins).",
+      "type": "object",
+      "properties": {
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "Bounded list of up to 24 completed lesson identifiers."
+        },
+        "totalLessons": {
+          "type": "number",
+          "description": "Total lesson count snapshot (0 to 24)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["courseId", "userId", "completedLessonIds", "totalLessons", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and authoritative RBAC role document."
+    },
+    "/users/{userId}/course_progress/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseProgress" },
+      "description": "Private per-learner lesson completion progress for a specific course."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Hands-on technology courses. Published records are public; drafts are restricted."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectGuide" },
+      "description": "Step-by-step project tutorials and engineering guides."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/ProductKit" },
+      "description": "Hardware kits and developer toolkits catalog (no live payment flow in Phase 1)."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/EventListing" },
+      "description": "Webinars, workshops, bootcamps, masterclasses, and hackathons."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Platform announcements and cohort updates."
+    },
+    "/staff_tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StaffTask" },
+      "description": "Operational tasks assigned to staff members."
+    },
+    "/contact_inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Submitted support and contact inquiries restricted to privileged roles."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable append-only audit log for privileged operations."
+    }
+  }
+}
